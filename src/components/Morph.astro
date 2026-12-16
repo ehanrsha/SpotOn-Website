@@ -6,7 +6,7 @@
 <section id="morph" class="morph">
   <div class="mx-track" data-mx>
     <div class="mx-sticky">
-      <img class="mx-poster" src="/media/morph-3d/desktop/001.webp" width="1600" height="900" alt="SpotOn on two phones: listing a driveway and finding a spot nearby" decoding="async" data-mx-poster />
+      <img class="mx-poster" src="/media/morph-3d/desktop/001.webp" width="1600" height="900" alt="SpotOn on two phones: listing a driveway and finding a spot nearby" loading="lazy" decoding="async" data-mx-poster />
       <canvas class="mx-canvas" aria-hidden="true" data-mx-canvas></canvas>
       <div class="mx-head wrap center" data-mx-head>
         <p class="eyebrow">Everything in one place</p>
@@ -28,6 +28,9 @@
   .mx-canvas { opacity: 0; }
   .mx-canvas.is-ready { opacity: 1; }
   .mx-head { position: relative; z-index: 1; padding-top: clamp(72px, 12vh, 140px); will-change: transform, opacity; }
+
+  /* Desktop only: the whole section is dropped on phones. Keep in sync with MOBILE in morph.ts. */
+  @media (max-width: 734px) { .morph { display: none; } }
 
   @media (prefers-reduced-motion: reduce) {
     .mx-track { height: auto; }

@@ -8,7 +8,8 @@ const MOBILE = '(max-width: 734px)';
 
 export function initMorph() {
   const track = document.querySelector<HTMLElement>('[data-mx]');
-  if (!track) return;
+  // The section is hidden on phones (see Morph.astro), so skip loading any frames there.
+  if (!track || matchMedia(MOBILE).matches) return;
   const canvas = track.querySelector<HTMLCanvasElement>('[data-mx-canvas]')!;
   const poster = track.querySelector<HTMLImageElement>('[data-mx-poster]')!;
   const head = track.querySelector<HTMLElement>('[data-mx-head]')!;
